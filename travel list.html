@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Travel List</title>
+  <style>
+    /* Page background */
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(to right, #f0f8ff, #e6e6fa);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Container styling */
+    .container {
+      border: 3px solid #4682b4;
+      background-color: #ffffff;
+      width: 700px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    /* Title */
+    #title {
+      color: #2f4f4f;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: 1.2em;
+      color: #4682b4;
+      margin-bottom: 15px;
+    }
+
+    /* List styling */
+    #myList {
+      list-style-type: square;
+      text-align: left;
+      margin-left: 100px;
+      font-size: 1.2em;
+    }
+
+    /* Input field */
+    input[type="text"] {
+      padding: 8px;
+      width: 250px;
+      border: 2px solid #4682b4;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    /* Button container for alignment */
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;       /* allows wrapping if screen is small */
+      justify-content: center; /* center align */
+      margin-top: 15px;
+    }
+
+    /* Buttons */
+    button {
+      width: 200px;
+      height: 50px;
+      font-size: 1em;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    /* Specific button colors using IDs */
+    #addBtn { background-color: #2e8b57; color: white; }
+    #fontBtn { background-color: #4682b4; color: white; }
+    #boldBtn { background-color: #8b0000; color: white; }
+    #bannerBtn { background-color: #daa520; color: white; }
+    #pageBtn { background-color: #6a5acd; color: white; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="content-list">
+      <h2 id="title">Hi there! Dexter's Here!</h2>
+      <p class="subtitle">My Travel List</p>
+      <ul id="myList">
+        <li>Japan</li>
+        <li>Czech Republic</li>
+        <li>Iceland</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Input Field -->
+  <p>
+    Add New: <input type="text" id="newSkill" placeholder="Add new destination">
+  </p>
+
+  <!-- Buttons in a flex container -->
+  <div class="button-container">
+    <button id="addBtn" onclick="addNewElement()">Add new item</button>
+    <button id="fontBtn" onclick="changeFontFamily()">Change font family</button>
+    <button id="boldBtn" onclick="makeBold()">Make items bold</button>
+    <button id="bannerBtn" onclick="changePageBackground()">Change banner background</button>
+    <button id="pageBtn" onclick="changeBackground()">Change page background</button>
+  </div>
+
+  <script>
+  // Toggle whole page background
+  function changeBackground() {
+    if (document.body.dataset.bg === "alt") {
+      document.body.style.background = 'linear-gradient(to right, #f0f8ff, #e6e6fa)';
+      document.body.dataset.bg = "default";
+    } else {
+      document.body.style.background = 'linear-gradient(to right, #ffe4e1, #ffdab9)';
+      document.body.dataset.bg = "alt";
+    }
+  }
+
+  // Toggle banner background
+  function changePageBackground() {
+    let banner = document.querySelector('.container');
+    if (banner.dataset.bg === "alt") {
+      banner.style.backgroundColor = '#ffffff';
+      banner.dataset.bg = "default";
+    } else {
+      banner.style.backgroundColor = '#f0fff0';
+      banner.dataset.bg = "alt";
+    }
+  }
+
+  // Add new list item
+  function addNewElement() {
+    let myInput = document.getElementById("newSkill").value;
+    if (myInput.trim() !== "") {
+      let ul = document.getElementById("myList");
+      let li = document.createElement("li");
+      li.textContent = myInput;
+      ul.appendChild(li);
+      document.getElementById("newSkill").value = ""; // clear input
+    }
+  }
+
+  // Toggle font family of list items
+  function changeFontFamily() {
+    let items = document.querySelectorAll("#myList li");
+    items.forEach(item => {
+      if (item.dataset.font === "alt") {
+        item.style.fontFamily = "Segoe UI, Arial, sans-serif";
+        item.dataset.font = "default";
+      } else {
+        item.style.fontFamily = "Courier New, monospace";
+        item.dataset.font = "alt";
+      }
+    });
+  }
+
+  // Toggle bold style of list items
+  function makeBold() {
+    let items = document.querySelectorAll("#myList li");
+    items.forEach(item => {
+      if (item.style.fontWeight === "bold") {
+        item.style.fontWeight = "normal";
+      } else {
+        item.style.fontWeight = "bold";
+      }
+    });
+  }
+</script>
